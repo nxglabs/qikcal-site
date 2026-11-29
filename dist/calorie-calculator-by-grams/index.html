@@ -53,14 +53,14 @@
           <div class="portion-fields">
             <div class="portion-field">
               <label for="energy-per-100g">Energy per 100 g</label>
-              <div class="portion-weight"><input id="energy-per-100g" type="number" min="0" max="10000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="energy-help"><span aria-hidden="true">kcal</span></div>
+              <div class="portion-weight"><input id="energy-per-100g" type="number" min="0" max="900" step="any" inputmode="decimal" autocomplete="off" aria-describedby="energy-help"><span aria-hidden="true">kcal</span></div>
             </div>
             <div class="portion-field">
               <label for="portion-weight-g">Portion weight</label>
               <div class="portion-weight"><input id="portion-weight-g" type="number" min="0.1" max="10000" step="any" inputmode="decimal" autocomplete="off" aria-describedby="weight-help"><span aria-hidden="true">g</span></div>
             </div>
           </div>
-          <p class="calculator-help" id="energy-help">Use the value shown per 100 g on a label or food record.</p>
+          <p class="calculator-help" id="energy-help">Use a value from 0 to 900 kcal per 100 g. Higher values are outside QikCal's supported food-estimate range.</p>
           <p class="calculator-help" id="weight-help">Enter the weight of the portion you want to estimate.</p>
           <div class="calculator-actions">
             <button class="button" id="fill-example" type="button">Use example values</button>
