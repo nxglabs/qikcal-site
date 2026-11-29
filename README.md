@@ -12,6 +12,10 @@ The `Deploy GitHub Pages` workflow publishes `dist/` on every push to `main` and
 
 The public sitemap is at `https://cal.qik.ai/sitemap.xml`. A public IndexNow verification file is hosted at the site root. When a public page is added or materially updated, notify IndexNow about that specific canonical URL; a successful API response confirms receipt, not crawling, indexing, or ranking.
 
+## Retired page URLs
+
+GitHub Pages publishes the static files in `dist/`, so a removed path needs an explicit replacement page when a matching new page exists. Keep a static page at the old path with a zero-second meta refresh, a canonical link to the exact replacement, and a readable fallback link. Update internal links and the sitemap to the new canonical path; do not send unrelated URLs to the home page. Google recommends server-side permanent redirects where available and recognizes an instant meta refresh as a permanent redirect signal ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/301-redirects)).
+
 ## Updating the catalog and social card
 
 The silent user-initiated preview at `dist/assets/launch-preview.mp4` uses current Simulator captures, sample diary entries, and estimate disclosures. `dist/assets/launch-preview-poster.jpg` is its poster frame. Keep the player controls, `preload="none"`, and the sample-data disclosure; do not add tracking to the player. The Open Graph images are generated from brand typography and abstract catalog-inspired artwork. `scripts/compose-social-card.swift` regenerates `dist/assets/og-qikcal.jpg` and `dist/assets/og-qikcal-challenge.jpg`.
