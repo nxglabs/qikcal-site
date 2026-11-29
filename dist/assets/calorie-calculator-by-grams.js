@@ -26,12 +26,12 @@
 
     const energy = Number(energyRaw);
     const grams = Number(weightRaw);
-    const validEnergy = Number.isFinite(energy) && energy >= 0 && energy <= 10000;
+    const validEnergy = Number.isFinite(energy) && energy >= 0 && energy <= 900;
     const validWeight = Number.isFinite(grams) && grams > 0 && grams <= 10000;
     if (!validEnergy) {
       energyInput.setAttribute("aria-invalid", "true");
       output.textContent = "— kcal";
-      status.textContent = "Enter a value from 0 to 10,000 kcal per 100 g.";
+      status.textContent = "Enter a value from 0 to 900 kcal per 100 g.";
       return;
     }
     if (!validWeight) {
