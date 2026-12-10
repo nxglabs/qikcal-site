@@ -10,6 +10,14 @@
     apple: { name: "Gala Apple, Raw, with Skin", kcal: 57 },
     banana: { name: "Bananas, Raw", kcal: 89 },
     rice: { name: "Rice, white, long-grain, regular, cooked", kcal: 130 },
+    avocado: { name: "Avocados, Raw, All Commercial Varieties", kcal: 160 },
+    orange: { name: "Oranges, raw, all commercial varieties", kcal: 47 },
+    cheddar: { name: "Cheese, cheddar", kcal: 403 },
+    cucumber: { name: "Cucumber, with peel, raw", kcal: 15 },
+    chickenBreast: { name: "Chicken, broilers or fryers, breast meat only, cooked, roasted", kcal: 165 },
+    blackBeans: { name: "Beans, black, mature seeds, cooked, boiled, without salt", kcal: 132 },
+    raisins: { name: "Raisins, Seedless", kcal: 299 },
+    tomato: { name: "Tomatoes, red, ripe, raw, year round average", kcal: 18 },
   };
   const questionBank = [
     ["oatmeal", "egg"],
@@ -17,6 +25,10 @@
     ["potato", "rice"],
     ["rice", "apple"],
     ["banana", "milk"],
+    ["avocado", "orange"],
+    ["cheddar", "cucumber"],
+    ["chickenBreast", "blackBeans"],
+    ["raisins", "tomato"],
   ];
   const buttons = [...board.querySelectorAll("[data-choice]")];
   const step = document.getElementById("challenge-step");
@@ -102,7 +114,7 @@
   }
 
   function startRound() {
-    questions = shuffle([...questionBank]);
+    questions = shuffle([...questionBank]).slice(0, 5);
     questionIndex = 0;
     score = 0;
     board.querySelector("#challenge-options").hidden = false;
